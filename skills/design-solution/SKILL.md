@@ -25,7 +25,8 @@ otherwise start from the request and ask.
 
 1. **Understand.** Read the requirements and what the conversation already
    settled. Use the `scout` subagent to map the relevant code (what exists,
-   conventions, how tests run).
+   conventions, how tests run). If the subagent tool accepts a `level` and
+   `readOnly`, pass `light` and `readOnly`.
 2. **Interview.** Cover, one question at a time, until there are no gaps
    (skip what the requirements already answer): scope and what's out of
    scope, constraints, edge cases and failure behavior, how to verify it
@@ -42,7 +43,8 @@ otherwise start from the request and ask.
    base branch through a temporary worktree in
    `../<repo>-worktrees/<name>/base`, removed afterwards.
 6. **Split and write the plan** (below), show the task table and diagram,
-   and adjust until approved.
+   and adjust until approved. Call out the `light` tasks so the user
+   confirms them.
 
 ## Splitting rules
 
@@ -64,10 +66,12 @@ review.
 5. **Slices don't change the foundation.** If one would need to, fix the
    foundation task.
 
-**Level** of each task, which sets how capable a model runs it. Pick the
-lowest that fits:
+**Level** of each task, which sets how capable a model runs it. Pick by
+what the task needs. When in doubt, go one level up: a weak result costs
+more than it saves.
 
-- `light`: mechanical (renames, typos, copying an existing pattern)
+- `light`: only mechanical work with no decisions (renames, typos, copying
+  an existing pattern)
 - `normal`: the default
 - `strong`: POCs, tricky or cross-cutting work, unclear territory
 

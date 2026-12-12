@@ -39,8 +39,9 @@ Repeat until no task can start:
 3. **Start the developers**: one `developer` subagent per ready task, all
    in parallel (in batches if the tool limits how many per call). If the
    subagent tool can set a working directory, set it to the task's
-   worktree. If it can set a model, choose it by the task's `level` (see
-   Models below); otherwise the subagent runs on your model. Message:
+   worktree. If it accepts a `level`, pass the task's level; otherwise, if
+   it can set a model, choose one by level as in Models below; otherwise
+   the subagent runs on your model. Message:
    > Your task is in `<absolute path to task-N.md>`. Work only in
    > `<absolute worktree path>`, a git worktree on branch
    > `ai/<name>/task-N`: run every command there and change no file outside
@@ -64,6 +65,7 @@ Repeat until no task can start:
 
 ## Models
 
+Only for a subagent tool that sets a model but doesn't accept a `level`.
 Pick by the task's `level`, among the models you can use:
 
 | level | model |

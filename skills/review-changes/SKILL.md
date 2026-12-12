@@ -40,8 +40,9 @@ Show the findings grouped by severity, with your recommendation.
 **Ask** which to fix. For each task with fixes:
 
 1. In a worktree on the task's branch, have a `developer` subagent fix them.
-   If the subagent tool can set a working directory or a model, use the
-   worktree and the model the task ran on. Message: the absolute worktree
+   If the subagent tool can set a working directory, use the worktree. If
+   it accepts a `level`, pass the task's level; otherwise, if it can set a
+   model, use the model the task ran on. Message: the absolute worktree
    path to work in, the findings to fix, the task's goal for context (file
    path or written out), the checks to run, and to commit.
 2. Rerun the task's checks.
