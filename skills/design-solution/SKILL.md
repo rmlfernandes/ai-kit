@@ -25,8 +25,8 @@ otherwise start from the request and ask.
 
 1. **Understand.** Read the requirements and what the conversation already
    settled. Use the `scout` subagent to map the relevant code (what exists,
-   conventions, how tests run). If the subagent tool accepts a `level` and
-   `readOnly`, pass `light` and `readOnly`.
+   conventions, how tests run). If the subagent tool accepts them, pass
+   level `light` and `readOnly`, each on its own.
 2. **Interview.** Cover, one question at a time, until there are no gaps
    (skip what the requirements already answer): scope and what's out of
    scope, constraints, edge cases and failure behavior, how to verify it

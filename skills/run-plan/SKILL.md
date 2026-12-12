@@ -51,7 +51,7 @@ Repeat until no task can start:
    working tree is clean, and the "Done when" commands pass.
 5. **Record the result**:
    - Append `## Report` to `task-N.md` (in the main checkout): what was done,
-     findings, and the failure or block reason if any.
+     the model used, findings, and the failure or block reason if any.
    - Update `status` and `notes` in `plan.md`:
      - `done`: verified. Remove the worktree; the work stays on the branch.
      - `blocked`: the developer replied `BLOCKED:`.
@@ -65,7 +65,7 @@ Repeat until no task can start:
 
 ## Models
 
-Only for a subagent tool that sets a model but doesn't accept a `level`.
+Only when the subagent tool can set a model but doesn't accept a `level`.
 Pick by the task's `level`, among the models you can use:
 
 | level | model |
@@ -75,7 +75,6 @@ Pick by the task's `level`, among the models you can use:
 | `strong` | the most capable |
 
 Use model family names rather than dated ids, so new versions are picked up.
-Record the model used in the task's `## Report`.
 
 ## Finish
 
