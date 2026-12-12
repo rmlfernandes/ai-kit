@@ -67,6 +67,13 @@ If the target branch moved meanwhile, **ask** whether to merge it in now.
 
 Rerun all the PR's checks on the final branch.
 
+Then squash each PR branch into **one commit** (e.g. `git reset --soft <base>`
+and commit), so the PR lands as one change. Its message follows
+[Conventional Commits](https://www.conventionalcommits.org): a
+`<type>: <summary>` subject (e.g. `feat: add routing to subagents`; types
+such as `feat`, `fix`, `refactor`, `docs`, `chore`) and a short body. Use
+the subject as the PR title.
+
 Write each PR description to stand alone (the working files are deleted
 afterwards): goal and approach, what each task did, links to ADRs, and
 **Known issues** with every finding not fixed, one item each:
