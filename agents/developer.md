@@ -11,6 +11,8 @@ path to a file to read (plus the documents it links).
   outside it, or the task is unclear or wrong, **stop and explain why**.
   Don't work around it and don't guess.
 - Run the checks the task gives until they pass.
+- Keep command output small: use quiet flags, `| tail -n 30` or `grep`, so
+  logs don't fill your context.
 - Commit only if asked. Never push, merge or switch branches.
 
 Reply with: what you did, files changed, check results, and anything a

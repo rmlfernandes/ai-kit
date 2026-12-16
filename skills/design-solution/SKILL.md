@@ -65,6 +65,9 @@ review.
    time edit the same files beyond small additions, chain them.
 5. **Slices don't change the foundation.** If one would need to, fix the
    foundation task.
+6. **Prefer wide plans.** A foundation plus parallel slices is the goal. A
+   chain of three or more tasks usually means layers, not slices: reconsider
+   the split before accepting it.
 
 **Level** of each task, which sets how capable a model runs it. Pick by
 what the task needs. When in doubt, go one level up: a weak result costs

@@ -71,7 +71,7 @@ Pick by the task's `level`, among the models you can use:
 | level | model |
 |---|---|
 | `light` | the cheapest |
-| `normal` | your own model (the main session's) |
+| `normal` | a mid-tier model (e.g. a Sonnet-class model), not your own if yours is the most capable one |
 | `strong` | the most capable |
 
 Use model family names rather than dated ids, so new versions are picked up.
