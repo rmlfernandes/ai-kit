@@ -30,28 +30,36 @@ they have run again.
 Start one `reviewer` subagent per finished task, in parallel. Each reviews
 only its task's changes (from the branch it started from to its branch).
 Message: what to review, and the goal to check against (the task file's
-path, or the goal written out).
+path, or the goal written out). Reviewers need the shell for `git diff`, so
+don't use a read-only (`readOnly`) mode that removes it.
 
 If a task names a specialist (e.g. security), also start that agent
 (`security-expert`, ...) on it. If the agent doesn't exist, use `reviewer`
 and name the focus in the message.
 
-Show the findings grouped by severity, with your recommendation.
-**Ask** which to fix. For each task with fixes:
+Show the findings grouped by severity, with your recommendation: fix
+critical, high and medium findings that are bugs; list low-severity items and
+nits as Known issues instead, unless the fix is a one-line change. Say what
+the review cost if the tool reports it. **Ask** which to fix. For each task
+with fixes:
 
 1. In a worktree on the task's branch, have a `developer` subagent fix them.
    If the subagent tool can set a working directory, use the worktree. If
-   it accepts a `level`, pass the task's level; otherwise, if it can set a
-   model, use the model the task ran on. Message: the absolute worktree
+   it can continue the task's earlier developer, do that: it already knows
+   the code. If it accepts a `level`, pass the task's level (`normal` if the
+   fixes are mechanical: tests, docs, small edits); otherwise, if it can set
+   a model, use the model the task ran on. Message: the absolute worktree
    path to work in, the findings to fix, the task's goal for context (file
    path or written out), the checks to run, and to commit.
 2. Rerun the task's checks.
-3. Review again: the same reviewer (and specialist, if any) checks the new
-   commits, confirms the chosen findings are fixed and looks for new issues.
-   Show the result and **ask** again.
+3. Review again: the same reviewer (and specialist, if any), continued if
+   the tool can, at level `normal`, checks the new commits, confirms the
+   chosen findings are fixed and looks for new issues. Show the result and
+   **ask** again.
 
-After two rounds on the same task, stop and let the user decide instead of
-looping.
+Do one fix round per task by default. Start a second only for a critical or
+high finding that is still open, and only if the user agrees. Everything else
+goes to Known issues.
 
 ## 3. Pull requests
 
