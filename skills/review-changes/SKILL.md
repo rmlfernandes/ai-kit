@@ -31,7 +31,10 @@ Start one `reviewer` subagent per finished task, in parallel. Each reviews
 only its task's changes (from the branch it started from to its branch).
 Message: what to review, and the goal to check against (the task file's
 path, or the goal written out). Reviewers need the shell for `git diff`, so
-don't use a read-only (`readOnly`) mode that removes it.
+don't use a read-only (`readOnly`) mode that removes it. Run each reviewer at
+its task's level: if the subagent tool accepts a `level`, pass it; otherwise,
+if it can set a model, choose one by level as in `run-plan`'s Models table.
+Don't leave reviewers on your own model by default.
 
 If a task names a specialist (e.g. security), also start that agent
 (`security-expert`, ...) on it. If the agent doesn't exist, use `reviewer`
