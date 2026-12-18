@@ -86,12 +86,15 @@ and commit), so the PR lands as one change. Its message follows
 such as `feat`, `fix`, `refactor`, `docs`, `chore`) and a short body. Use
 the subject as the PR title.
 
-Write each PR description to stand alone (the working files are deleted
-afterwards): goal and approach, what each task did, links to ADRs, and
-**Known issues** with every finding not fixed, one item each:
+Keep each PR description short, sized to the change: for a small PR, a
+sentence or two on what changed and why. Add a few bullets only when the
+change has several parts a reviewer must know about, and link ADRs if any.
+It is not a report: leave out the investigation, test logs, costs and
+other details the diff already shows. End with **Known issues**, one line
+per finding not fixed (omit the section if there are none):
 
 ```markdown
-- [<severity>] <title> (`<file>:<line>`): <problem>. Fix: <suggested fix>.
+- [<severity>] <title> (`<file>`): <problem>. Fix: <suggested fix>.
 ```
 
 **Ask** for approval, then push and open each PR against the target (or the
